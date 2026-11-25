@@ -15,7 +15,7 @@ const FORM_NAME = 'contact';
 
 /** 入力欄の共通スタイル（同じ役割のクラスを個別に定義しないよう 1 箇所にまとめる） */
 const fieldClassName =
-  'w-full rounded-xl border border-brand-line bg-brand-surface px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-accent';
+  'w-full rounded-sm border border-brand-line bg-brand-surface px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-accent';
 
 function RequiredMark() {
   return (
@@ -195,7 +195,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex w-full justify-center rounded-full bg-brand-navy px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full justify-center rounded bg-brand-navy px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {isPending ? '送信中…' : '入力内容を送信する'}
       </button>

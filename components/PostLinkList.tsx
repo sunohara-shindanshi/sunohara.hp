@@ -34,7 +34,7 @@ export default function PostLinkList({
   if (posts.length === 0 && !emptyMessage) return null;
 
   return (
-    <section className="rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel">
+    <section className="rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel">
       <h2 className="font-display text-lg font-bold tracking-jp text-brand-navy">{heading}</h2>
       <BrandMotif variant="rule" className="mt-3 h-3 w-20 text-brand-accent" />
 

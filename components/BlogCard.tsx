@@ -33,7 +33,7 @@ export default function BlogCard({
           ...buildArticleListItemParams(post),
           list_name: listName,
         })}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-brand-line bg-brand-surface shadow-panel transition-colors hover:border-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        className="flex h-full flex-col overflow-hidden rounded-sm border border-brand-line bg-brand-surface shadow-panel transition-colors hover:border-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
       >
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-bg">
           {post.thumbnail ? (
@@ -59,7 +59,7 @@ export default function BlogCard({
             {post.categories.map((category) => (
               <span
                 key={category.id}
-                className="rounded-full bg-brand-bg px-3 py-1 font-medium text-brand-accent"
+                className="rounded bg-brand-bg px-3 py-1 font-medium text-brand-accent"
               >
                 {category.name}
               </span>

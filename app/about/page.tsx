@@ -52,7 +52,7 @@ export default function AboutPage() {
               {/* 代表者の顔写真（アイキャッチ）。本文の右に回り込ませて大きく表示する。
                   未設定（image が null）の間はプレースホルダー。next/image 経由なので JPEG/PNG でも WebP 配信。 */}
               <figure className="mx-auto mb-2 w-full max-w-[16rem] sm:float-right sm:ml-8 sm:mb-4 sm:w-64">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-brand-line bg-brand-bg shadow-panel">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-brand-line bg-brand-bg shadow-panel">
                   {siteConfig.representative.image ? (
                     <Image
                       src={siteConfig.representative.image}
@@ -96,7 +96,7 @@ export default function AboutPage() {
                     cta_location: CTA_LOCATIONS.PROFILE,
                     link_url: '/contact',
                   })}
-                  className="inline-flex rounded-full bg-brand-sun px-6 py-3 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                  className="inline-flex rounded bg-brand-sun px-6 py-3 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   代表に相談する
                 </Link>
@@ -104,7 +104,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <aside className="h-fit rounded-2xl border border-brand-line bg-brand-surface p-7 shadow-panel">
+            <aside className="h-fit rounded-sm border border-brand-line bg-brand-surface p-7 shadow-panel">
               <BrandMotif variant="mark" className="h-9 w-9 text-brand-accent" />
               <p className="mt-4 font-display text-lg font-bold tracking-jp text-brand-navy">
                 支援できること
@@ -129,7 +129,7 @@ export default function AboutPage() {
               </ul>
               <Link
                 href="/services"
-                className="mt-6 inline-flex rounded-full border border-brand-navy px-5 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                className="mt-6 inline-flex rounded border border-brand-navy px-5 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
               >
                 事業内容を見る
               </Link>
@@ -142,7 +142,7 @@ export default function AboutPage() {
       <section className="border-t border-brand-line bg-brand-surface py-14 sm:py-20">
         <Container>
           <SectionHeading label="Office">事務所概要</SectionHeading>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-brand-line">
+          <div className="mt-10 overflow-hidden rounded-sm border border-brand-line">
             <table className="w-full border-collapse text-left text-sm">
               <tbody>
                 {OFFICE_INFO.map((row) => (

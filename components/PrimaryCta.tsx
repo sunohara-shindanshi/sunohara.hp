@@ -39,7 +39,7 @@ export default function PrimaryCta({
         cta_location: ctaLocation,
         link_url: href,
       })}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand-sun px-8 py-4 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded bg-brand-sun px-8 py-4 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${className}`}
     >
       {children}
       <span aria-hidden="true">→</span>

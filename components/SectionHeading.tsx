@@ -18,7 +18,7 @@ export default function SectionHeading({
   return (
     <div className={isCenter ? 'text-center' : ''}>
       <p className="text-xs font-medium uppercase tracking-[0.22em] text-brand-accent">{label}</p>
-      <h2 className="mt-3 font-display text-2xl font-bold tracking-jp text-brand-navy sm:text-3xl">
+      <h2 className="mt-3 font-display text-2xl font-extrabold tracking-jp text-brand-navy sm:text-3xl">
         {children}
       </h2>
       <BrandMotif

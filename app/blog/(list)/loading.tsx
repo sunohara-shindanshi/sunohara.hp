@@ -27,7 +27,7 @@ export default function BlogLoading() {
               <li
                 key={index}
                 aria-hidden="true"
-                className="overflow-hidden rounded-2xl border border-brand-line bg-brand-surface shadow-panel"
+                className="overflow-hidden rounded-sm border border-brand-line bg-brand-surface shadow-panel"
               >
                 <div className="aspect-[16/9] w-full animate-pulse bg-brand-accentsoft/40" />
                 <div className="space-y-3 p-5 sm:p-6">

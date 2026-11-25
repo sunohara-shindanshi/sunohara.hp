@@ -9,7 +9,7 @@ export default function ArticleKeyPoints({ items }: { items: readonly string[] }
   return (
     <section
       aria-label="この記事でわかること"
-      className="mb-8 rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-7"
+      className="mb-8 rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-7"
     >
       <h2 className="font-display text-base font-bold tracking-jp text-brand-navy sm:text-lg">
         この記事でわかること
@@ -19,7 +19,7 @@ export default function ArticleKeyPoints({ items }: { items: readonly string[] }
           <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-brand-ink">
             <span
               aria-hidden="true"
-              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-accent text-white"
+              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-brand-accent text-white"
             >
               <svg viewBox="0 0 20 20" className="h-3 w-3" fill="none">
                 <path

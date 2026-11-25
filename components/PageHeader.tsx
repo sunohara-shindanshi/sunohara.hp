@@ -68,7 +68,7 @@ export default function PageHeader({
           </nav>
         ) : null}
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-brand-accent">{label}</p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-jp text-brand-navy sm:text-4xl">
+        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-jp text-brand-navy sm:text-4xl">
           {title}
         </h1>
         {/* 水色のグラデーション上では muted だとコントラストが足りないため ink を使う */}
