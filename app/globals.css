@@ -98,7 +98,7 @@
     width: fit-content;
     margin-bottom: 0.75rem;
     line-height: 1.6;
-    border-radius: theme('borderRadius.sm');
+    border-radius: 9999px;
     background-color: theme('colors.brand.accent');
     padding: 0.15rem 0.7rem;
     font-size: 0.7rem;

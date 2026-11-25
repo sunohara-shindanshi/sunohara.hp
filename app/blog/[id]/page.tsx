@@ -182,7 +182,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               <Link
                 key={category.id}
                 href={buildBlogHref({ categorySlug: category.slug })}
-                className="rounded border border-brand-accent bg-white/70 px-3 py-1 font-medium text-brand-accent transition-colors hover:bg-brand-accent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                className="rounded-full border border-brand-accent bg-white/70 px-3 py-1 font-medium text-brand-accent transition-colors hover:bg-brand-accent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
               >
                 {category.name}
               </Link>
@@ -317,7 +317,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
                     cta_location: CTA_LOCATIONS.ARTICLE,
                     link_url: '/services',
                   })}
-                  className="mt-4 inline-flex rounded border border-brand-navy px-5 py-2.5 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                  className="mt-4 inline-flex rounded-full border border-brand-navy px-5 py-2.5 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                 >
                   支援内容を見る
                 </Link>

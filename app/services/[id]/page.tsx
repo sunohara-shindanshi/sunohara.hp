@@ -161,7 +161,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           </ul>
           <Link
             href="/services"
-            className="mt-10 inline-flex rounded border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+            className="mt-10 inline-flex rounded-full border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
           >
             事業内容の一覧へ
           </Link>

@@ -112,7 +112,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </p>
               <Link
                 href={activeCategory ? buildBlogHref() : '/contact'}
-                className="mt-6 inline-flex rounded border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                className="mt-6 inline-flex rounded-full border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
               >
                 {activeCategory ? 'すべての記事を見る' : 'お問い合わせへ'}
               </Link>

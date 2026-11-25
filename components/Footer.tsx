@@ -86,7 +86,7 @@ export default function Footer() {
                 cta_location: CTA_LOCATIONS.FOOTER,
                 link_url: '/contact',
               })}
-              className="mt-6 inline-flex rounded bg-brand-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white hover:text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accentsoft"
+              className="mt-6 inline-flex rounded-full bg-brand-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white hover:text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accentsoft"
             >
               お問い合わせはこちら
             </Link>

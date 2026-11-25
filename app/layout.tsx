@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Noto_Sans_JP } from 'next/font/google';
+import { Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
 
 import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analytics/GoogleTagManager';
@@ -10,16 +10,26 @@ import { SITE_URL, siteConfig } from '@/lib/siteConfig';
 import './globals.css';
 
 /**
- * サイト全体の書体：Noto Sans JP（可変フォント）。
+ * サイトの書体（tailwind.config.ts の fontFamily で使い分ける）。
  *
- * 見出し・本文・キャッチフレーズをすべてこの 1 書体に統一している（tailwind.config.ts の fontFamily）。
- * 可変フォントのため weight は指定せず、太字（font-bold）は同じフォントファイルの太さで表現される。
+ * - 本文・メニュー・ボタン：Noto Sans JP（ゴシック体）
+ * - 見出し・キャッチフレーズ・ロゴ横の事務所名：Noto Serif JP（明朝体）
+ *   士業としての信頼感を出すため、2026-11 にユーザーの選択で見出しを明朝体にした。
+ *
+ * どちらも可変フォントのため weight は指定せず、太字（font-bold 等）は同じフォントファイルの太さで表現される。
+ * 日本語の文字は Google Fonts 側で細かく分割されており、ページで使われている文字の分だけ読み込まれる。
  * display: 'swap' で、フォント待ちによる文字の非表示（FOIT）を避ける。
  */
 const notoSansJp = Noto_Sans_JP({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-noto-sans-jp',
+});
+
+const notoSerifJp = Noto_Serif_JP({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-noto-serif-jp',
 });
 
 export const metadata: Metadata = {
@@ -38,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={notoSansJp.variable}>
+    <html lang="ja" className={`${notoSansJp.variable} ${notoSerifJp.variable}`}>
       <head>
         {/* microCMS の画像配信ドメインへの接続を先に確立し、記事サムネイルの表示を早める */}
         <link rel="preconnect" href="https://images.microcms-assets.io" crossOrigin="" />

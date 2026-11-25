@@ -38,12 +38,12 @@ export default function TagList({
                 tag_slug: tag.slug,
                 list_name: listName,
               })}
-              className="inline-flex rounded border border-brand-line bg-brand-surface px-3 py-1 text-xs text-brand-muted transition-colors hover:border-brand-accent hover:text-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              className="inline-flex rounded-full border border-brand-line bg-brand-surface px-3 py-1 text-xs text-brand-muted transition-colors hover:border-brand-accent hover:text-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
             >
               #{tag.name}
             </Link>
           ) : (
-            <span className="inline-flex rounded border border-brand-line bg-brand-surface px-3 py-1 text-xs text-brand-muted">
+            <span className="inline-flex rounded-full border border-brand-line bg-brand-surface px-3 py-1 text-xs text-brand-muted">
               #{tag.name}
             </span>
           )}

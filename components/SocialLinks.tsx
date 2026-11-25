@@ -33,7 +33,7 @@ export default function SocialLinks({ className = '' }: { className?: string }) 
               cta_location: CTA_LOCATIONS.PROFILE,
               link_url: link.url,
             })}
-            className="inline-flex items-center gap-1 rounded border border-brand-navy px-5 py-2.5 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+            className="inline-flex items-center gap-1 rounded-full border border-brand-navy px-5 py-2.5 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
           >
             {link.label}
             <span aria-hidden="true">↗</span>

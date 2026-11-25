@@ -44,7 +44,7 @@ export default function CategoryFilter({
                   category_slug: item.slug,
                   list_name: listName,
                 })}
-                className={`inline-flex rounded border px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                className={`inline-flex rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
                   isActive
                     ? 'border-brand-navy bg-brand-navy font-medium text-white'
                     : 'border-brand-line bg-brand-surface text-brand-navy hover:border-brand-accent hover:text-brand-accent'

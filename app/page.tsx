@@ -149,7 +149,7 @@ export default async function HomePage() {
               </PrimaryCta>
               <Link
                 href="/services"
-                className="inline-flex justify-center rounded border border-brand-navy bg-white/70 px-7 py-4 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                className="inline-flex justify-center rounded-full border border-brand-navy bg-white/70 px-7 py-4 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
               >
                 事業内容を見る
               </Link>
@@ -196,7 +196,7 @@ export default async function HomePage() {
               <SectionHeading label="Blog">最近のブログ</SectionHeading>
               <Link
                 href="/blog"
-                className="inline-flex shrink-0 justify-center rounded border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                className="inline-flex shrink-0 justify-center rounded-full border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
               >
                 もっと見る
               </Link>
@@ -232,7 +232,7 @@ export default async function HomePage() {
           <div className="mt-10">
             <Link
               href="/services"
-              className="inline-flex rounded border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              className="inline-flex rounded-full border border-brand-navy px-6 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
             >
               事業内容の詳細
             </Link>

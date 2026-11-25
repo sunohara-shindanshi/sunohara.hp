@@ -59,7 +59,7 @@ export default function BlogCard({
             {post.categories.map((category) => (
               <span
                 key={category.id}
-                className="rounded bg-brand-bg px-3 py-1 font-medium text-brand-accent"
+                className="rounded-full bg-brand-bg px-3 py-1 font-medium text-brand-accent"
               >
                 {category.name}
               </span>

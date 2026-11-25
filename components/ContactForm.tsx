@@ -195,7 +195,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex w-full justify-center rounded bg-brand-navy px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full justify-center rounded-full bg-brand-navy px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {isPending ? '送信中…' : '入力内容を送信する'}
       </button>

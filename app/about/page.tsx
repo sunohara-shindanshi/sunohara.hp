@@ -96,7 +96,7 @@ export default function AboutPage() {
                     cta_location: CTA_LOCATIONS.PROFILE,
                     link_url: '/contact',
                   })}
-                  className="inline-flex rounded bg-brand-sun px-6 py-3 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                  className="inline-flex rounded-full bg-brand-sun px-6 py-3 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   代表に相談する
                 </Link>
@@ -129,7 +129,7 @@ export default function AboutPage() {
               </ul>
               <Link
                 href="/services"
-                className="mt-6 inline-flex rounded border border-brand-navy px-5 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                className="mt-6 inline-flex rounded-full border border-brand-navy px-5 py-3 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
               >
                 事業内容を見る
               </Link>

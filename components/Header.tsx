@@ -84,7 +84,7 @@ export default function Header() {
                     cta_location: CTA_LOCATIONS.HEADER,
                     link_url: '/contact',
                   })}
-                  className="rounded bg-brand-sun px-5 py-2.5 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                  className="rounded-full bg-brand-sun px-5 py-2.5 text-sm font-bold text-brand-navy shadow-panel transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   相談する
                 </Link>
@@ -99,7 +99,7 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded border border-brand-line text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-line text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent lg:hidden"
           >
             {isMenuOpen ? (
               // × アイコン
@@ -156,7 +156,7 @@ export default function Header() {
                   cta_location: CTA_LOCATIONS.HEADER,
                   link_url: '/contact',
                 })}
-                className="block rounded bg-brand-sun px-4 py-3 text-center text-sm font-bold text-brand-navy shadow-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+                className="block rounded-full bg-brand-sun px-4 py-3 text-center text-sm font-bold text-brand-navy shadow-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
               >
                 相談する
               </Link>

@@ -56,7 +56,7 @@ export default function BlogError({
           <button
             type="button"
             onClick={() => reset()}
-            className="mt-6 inline-flex rounded bg-brand-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+            className="mt-6 inline-flex rounded-full bg-brand-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-navysoft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
           >
             再読み込みする
           </button>

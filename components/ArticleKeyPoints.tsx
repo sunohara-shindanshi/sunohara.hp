@@ -19,7 +19,7 @@ export default function ArticleKeyPoints({ items }: { items: readonly string[] }
           <li key={index} className="flex items-start gap-3 text-sm leading-relaxed text-brand-ink">
             <span
               aria-hidden="true"
-              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-brand-accent text-white"
+              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-accent text-white"
             >
               <svg viewBox="0 0 20 20" className="h-3 w-3" fill="none">
                 <path
