@@ -22,6 +22,7 @@ import { buildPageMetadata } from '@/lib/metadata';
 import { fetchBlogPost, fetchBlogSitemapEntries, fetchLinkedPosts } from '@/lib/microcms';
 import { prepareArticleBody } from '@/lib/richText';
 import { SITE_URL, siteConfig, telHref } from '@/lib/siteConfig';
+import { buildArticleAuthor, organizationReference } from '@/lib/structuredData';
 
 type BlogDetailProps = {
   params: Promise<{ id: string }>;
@@ -85,6 +86,9 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
 
   const primaryCategory = post.categories[0];
   const publishedDate = post.publishedAt ? formatJapaneseDate(post.publishedAt) : null;
+  // 公開日と違う日に更新されていれば、更新日も表示する（構造化データの dateModified と見た目を一致させる）
+  const updatedDate = post.updatedAt ? formatJapaneseDate(post.updatedAt) : null;
+  const showUpdatedDate = Boolean(updatedDate && updatedDate !== publishedDate);
   // 本文をサニタイズし、埋め込みリンクをカードに差し替え、見出しに目次用の id を振ったうえで目次データを取り出す
   const { html: bodyHtml, toc } = await prepareArticleBody(post.body);
 
@@ -123,11 +127,14 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
     datePublished: post.publishedAt,
     mainEntityOfPage: `${SITE_URL}${buildBlogPostHref(post.id)}`,
     ...(post.thumbnail ? { image: post.thumbnail.url } : {}),
+    // 更新日（microCMS の revisedAt）。Google は記事の鮮度の判断に使う
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
     ...(post.categories.length > 0
       ? { articleSection: post.categories.map((category) => category.name) }
       : {}),
-    author: { '@type': 'Organization', name: siteConfig.name },
-    publisher: { '@type': 'Organization', name: siteConfig.name },
+    // 執筆者は「人」として出し、基本情報ページの代表者プロフィールに結び付ける（lib/structuredData.ts）
+    author: buildArticleAuthor(post.author),
+    publisher: organizationReference,
   };
 
   return (
@@ -191,6 +198,11 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               <time dateTime={post.publishedAt} className="text-brand-ink">
                 {publishedDate}
               </time>
+            ) : null}
+            {showUpdatedDate ? (
+              <span className="text-brand-ink">
+                （更新日：<time dateTime={post.updatedAt}>{updatedDate}</time>）
+              </span>
             ) : null}
           </div>
 

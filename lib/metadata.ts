@@ -1,6 +1,20 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 import type { Metadata } from 'next';
 
 import { SITE_URL, siteConfig } from '@/lib/siteConfig';
+
+/**
+ * 共有用の標準画像（OGP 画像）。public/og-image.png（または .jpg / .jpeg）を置くと、
+ * 記事以外の全ページで SNS 共有時・検索結果のサムネイルの画像として使われる（置かなければ画像なし）。
+ * Google も og:image を検索結果の画像の候補に使う。推奨サイズは 1200×630px。
+ * ※ SNS によっては WebP を表示できないため、PNG / JPEG に限っている。
+ * ※ ファイルの有無はビルド時に判定する（置いたら再デプロイで反映）。
+ */
+const DEFAULT_OG_IMAGE = ['png', 'jpg', 'jpeg']
+  .map((extension) => `og-image.${extension}`)
+  .find((fileName) => existsSync(path.join(process.cwd(), 'public', fileName)));
 
 type PageMetadataInput = {
   /**
@@ -56,6 +70,8 @@ export function buildPageMetadata({
       url,
       siteName: siteConfig.name,
       locale: 'ja_JP',
+      // 記事ページは app/blog/[id]/page.tsx でサムネイル画像に差し替える
+      ...(DEFAULT_OG_IMAGE ? { images: [{ url: `/${DEFAULT_OG_IMAGE}` }] } : {}),
     },
   };
 }

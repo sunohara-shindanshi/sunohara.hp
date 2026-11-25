@@ -111,7 +111,7 @@ npm run dev
 | 1ページあたりの記事数 | `lib/microcms.ts` の `BLOG_PAGE_SIZE` | 現在 9 件（3列 × 3行）。 |
 | フォームの通知先メール | `.env.local` の `CONTACT_TO_EMAIL`（既定は `lib/siteConfig.ts` の `contactEmail`） | 問い合わせ内容の届け先。既定は `sunohara.shindanshi@gmail.com`。変更はこの 1 行のみ |
 | メール送信の設定 | `.env.local` の `RESEND_API_KEY` / `CONTACT_FROM_EMAIL` | Resend の API キーと送信元アドレス。未設定の間は、フォームは成功表示をせずエラーを表示します（「6. お問い合わせフォーム」参照） |
-| OGP 画像 | 未設定 | 画像素材が未確定のため、`openGraph.images` は設定していません。画像を用意したら `public/` に配置し、`lib/metadata.ts` の `openGraph` に `images` を追加してください。 |
+| OGP 画像（共有用の標準画像） | `public/og-image.png`（または `.jpg`） | 現在は未設置。**ファイルを置くだけで**記事以外の全ページの共有画像・検索結果の画像候補になります（推奨 1200×630px、再デプロイで反映）。記事ページは microCMS のサムネイル画像を使います。 |
 | 事業ごとの詳細ページの本文 | microCMS の `services` API | 未作成の間は `lib/services.ts` の `detail`（説明文）と `points`（支援メニュー）で仮表示しています。作り方は「7. ブログ（microCMS）」の「事業内容の詳細ページ」を参照。 |
 | 当社の特徴（トップページ） | `lib/strengths.ts` | キャッチフレーズ「圧倒的な守備範囲×実行力」（縦 3 段で表示）と本文はご指定のもの。1 段落 = 配列の 1 要素。強調したい語句は `**` で囲むと太字＋黄色のマーカーになります（例：`**「実行力」**`）。 |
 | 事業内容のイラスト | `public/services/` | 現在は未設定（簡易アイコンで表示）。`public/services/README.md` の手順でファイルを置くと自動的に反映されます（コード変更不要）。 |
@@ -569,12 +569,27 @@ API ID を `tools` 以外にした場合だけ、環境変数 `MICROCMS_TOOLS_EN
 
 ## 8. SEO
 
-- タイトルの命名規則「◯◯｜春原中小企業診断士事務所」は `app/layout.tsx` の `title.template` で一元管理しています（トップページのみ「春原中小企業診断士事務所｜超・現場主義」）。
+- タイトルの命名規則「◯◯｜春原中小企業診断士事務所」は `app/layout.tsx` の `title.template` で一元管理しています（トップページのみ「春原中小企業診断士事務所｜超・現場主義」）。**ブログ記事だけは屋号を付けず、microCMS のタイトルそのまま**です（`buildPageMetadata` の `withSiteName: false`。長いタイトルが「｜」で分割され、Google が一部分だけを表示していたため）。記事タイトルは「｜」を避け、全角 32 字程度に収めるのがおすすめです。
 - 各ページの `title` / `description` / canonical / OGP は `lib/metadata.ts` の `buildPageMetadata()` で生成し、ページごとに個別の内容を設定しています。
 - ブログ一覧のページ送り・カテゴリ絞り込みは、`title` と canonical をクエリパラメータ込みの実 URL に合わせています（例：`ブログ（2ページ目）` / `https://example.com/blog?page=2`）。
-- トップページに `ProfessionalService` の JSON-LD を出力しています（`name` / `slogan` / `address` / `telephone` / `hasOfferCatalog`）。値は `lib/siteConfig.ts`・`lib/services.ts` を参照しており、ページ表示との不一致が起きません。
-- `robots.txt` と `sitemap.xml` は `app/robots.ts` / `app/sitemap.ts` で生成しています。sitemap には固定 5 ページ（`NAV_ITEMS` から自動生成）に加えて、**microCMS の記事 URL** も含めます（記事の更新日を `lastModified` に設定）。microCMS に到達できない場合は固定ページのみを出力し、ビルドは失敗させません。
+- 構造化データ（JSON-LD）は `lib/structuredData.ts` に共通の定義をまとめ、ページ間で `@id` によって同じ実体を指しています（Google 検索セントラルのガイドに準拠。2026-11 時点）。
+
+  | ページ | 出力しているもの | 目的 |
+  |---|---|---|
+  | トップ | `ProfessionalService`（事務所。住所・事業内容）＋ `WebSite`（サイト名） | 事務所の情報と、**検索結果に出るサイト名**の指定（記事タイトルから屋号を外したため、ここで明示） |
+  | 基本情報 | `Person`（代表者。氏名・肩書き・写真・所属） | 記事の執筆者のプロフィール |
+  | ブログ記事 | `BlogPosting`（`author` は代表者の `Person`、`datePublished` / `dateModified`、画像）＋ `BreadcrumbList` | 執筆者と公開日・更新日を正しく伝える（E-E-A-T・鮮度） |
+  | 事業内容の詳細 | `Service` ＋ `BreadcrumbList` | — |
+
+  - 記事の執筆者は、microCMS の `author` が未入力か代表者と同じ名前なら、基本情報ページの代表者を指します。別の人の名前なら、その名前だけを出します。
+  - 記事ページには、公開日と違う日に更新された場合に「（更新日：◯年◯月◯日）」を表示します（構造化データの `dateModified` と見た目を一致させるため）。
+  - `SOCIAL_LINKS`（`lib/siteConfig.ts`）に note / X の URL を入れると、代表者の `sameAs` にも自動で載ります。
+  - よくある質問（`faq-q` / `faq-a`）には FAQ の構造化データを付けていません（Google は 2026 年 5 月に FAQ のリッチリザルトを終了）。
+- `robots.txt` と `sitemap.xml` は `app/robots.ts` / `app/sitemap.ts` で生成しています。sitemap には固定ページ（`NAV_ITEMS` から自動生成）・事業内容の詳細・**microCMS の記事 URL** を含めます。
+  - `lastmod` は **正確な日付が分かるページだけ**に付けています（記事＝更新日、トップ・ブログ一覧＝最新記事の更新日）。Google は不正確な `lastmod` を無視するため、固定ページにビルド日時を入れるのはやめました。`changefreq` / `priority` は Google が無視するため出力しません。
+  - microCMS に到達できない場合は固定ページのみを出力し、ビルドは失敗させません。
   - ※ 記事が 100 件を超える場合は sitemap 側でページングが必要です（`lib/microcms.ts` の `fetchBlogSitemapEntries` にコメントあり）。
+- AI による概要（AI Overviews / AI モード）向けの特別な対応は不要です（Google の公式見解。`llms.txt` も Google 検索には不要）。通常の SEO（正しい構造化データ・内部リンク・本文のテキスト）がそのまま効きます。
 
 ### アクセス解析（GA4 + Google Tag Manager）
 

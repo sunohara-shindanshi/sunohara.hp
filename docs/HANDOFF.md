@@ -258,3 +258,11 @@
   全 25 記事中 15 記事のタイトルに「｜」がある。対応：**ブログ記事の `<title>` / og:title から「｜屋号」を外した**
   （`lib/metadata.ts` の `withSiteName: false`。記事以外のページは従来どおり屋号付き）。
   microCMS 側でも、タイトル内の「｜」を避け 32 字程度に収めることを推奨（ユーザーは該当記事を「：」区切りに変更済み）
+- 2026-11-25：SEO 対策（`feature/seo-2026-11` ブランチ。Google 検索セントラルの 2026-11 時点の公式ドキュメントを確認して実施）
+  - トップに `WebSite`（サイト名）の構造化データを追加。事務所（ProfessionalService）に `@id` を付与
+  - 基本情報に代表者の `Person` を追加。記事の `author` を Organization → 代表者の Person（`url` は /about）に変更、`dateModified` を追加
+  - 記事ページに更新日を表示（公開日と別の日に更新された場合のみ）
+  - sitemap：固定ページのビルド日時の lastmod をやめ、正確な日付だけに（記事・トップ・ブログ一覧）。changefreq / priority を削除
+  - `public/og-image.png` を置けば記事以外の全ページの OGP 画像になる仕組み（現在は未設置＝ユーザー待ち）
+  - 共通定義は `lib/structuredData.ts`。詳細は README「8. SEO」
+  - 最新情報メモ：FAQ リッチリザルトは 2026-05 に終了、llms.txt は Google 検索に不要、AI Overviews に特別な対策は不要（いずれも Google 公式）

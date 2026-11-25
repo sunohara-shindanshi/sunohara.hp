@@ -4,6 +4,7 @@ import Link from 'next/link';
 import BrandMotif from '@/components/BrandMotif';
 import Container from '@/components/Container';
 import CtaSection from '@/components/CtaSection';
+import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
 import SectionHeading from '@/components/SectionHeading';
 import SocialLinks from '@/components/SocialLinks';
@@ -12,6 +13,7 @@ import { CTA_LOCATIONS, CTA_NAMES } from '@/lib/analytics/ctaNames';
 import { buildPageMetadata } from '@/lib/metadata';
 import { SERVICES, buildServiceHref } from '@/lib/services';
 import { siteConfig, telHref } from '@/lib/siteConfig';
+import { buildRepresentativeJsonLd } from '@/lib/structuredData';
 
 export const metadata = buildPageMetadata({
   title: '基本情報',
@@ -36,6 +38,8 @@ const OFFICE_INFO: readonly { label: string; value: string }[] = [
 export default function AboutPage() {
   return (
     <>
+      {/* 代表者（Person）。ブログ記事の執筆者（author）がこの人物を指す（lib/structuredData.ts） */}
+      <JsonLd data={buildRepresentativeJsonLd()} />
       <PageHeader
         label="About"
         title="基本情報"

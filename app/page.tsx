@@ -15,6 +15,7 @@ import { buildPageMetadata } from '@/lib/metadata';
 import { fetchLinkedPosts } from '@/lib/microcms';
 import { SERVICES, buildServiceHref } from '@/lib/services';
 import { SITE_URL, siteConfig, telHref } from '@/lib/siteConfig';
+import { ORGANIZATION_ID, buildWebSiteJsonLd } from '@/lib/structuredData';
 import type { BlogListItem } from '@/types/blog';
 
 /**
@@ -45,6 +46,8 @@ export const metadata = buildPageMetadata({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  // 記事・代表者の構造化データから同じ事務所として参照するための識別子（lib/structuredData.ts）
+  '@id': ORGANIZATION_ID,
   name: siteConfig.name,
   slogan: siteConfig.catchphrase,
   description: siteConfig.description,
@@ -111,6 +114,8 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* 検索結果に表示されるサイト名の指定（トップページにだけ置く） */}
+      <JsonLd data={buildWebSiteJsonLd()} />
 
       {/* ヒーロー：屋号とキャッチフレーズを最も目立つ位置に置く */}
       <section className="relative overflow-hidden bg-sky text-brand-ink">
