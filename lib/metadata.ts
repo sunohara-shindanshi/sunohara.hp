@@ -6,15 +6,21 @@ import type { Metadata } from 'next';
 import { SITE_URL, siteConfig } from '@/lib/siteConfig';
 
 /**
- * 共有用の標準画像（OGP 画像）。public/og-image.png（または .jpg / .jpeg）を置くと、
- * 記事以外の全ページで SNS 共有時・検索結果のサムネイルの画像として使われる（置かなければ画像なし）。
- * Google も og:image を検索結果の画像の候補に使う。推奨サイズは 1200×630px。
- * ※ SNS によっては WebP を表示できないため、PNG / JPEG に限っている。
- * ※ ファイルの有無はビルド時に判定する（置いたら再デプロイで反映）。
+ * 共有用の標準画像（OGP 画像）。記事以外の全ページで、X・Facebook・LINE などに URL を貼ったときの
+ * サムネイル、検索結果の画像の候補として使われる（記事ページは記事のサムネイル画像）。
+ *
+ * - 通常は app/ogp.png/route.tsx が自動生成する /ogp.png（事務所名・キャッチフレーズ入り、1200×630px）。
+ * - public/og-image.png（または .jpg / .jpeg）を置くと、そちらを優先する（自前でデザインした画像を使いたい場合）。
+ *   ※ SNS によっては WebP を表示できないため、PNG / JPEG に限っている。
+ *   ※ ファイルの有無はビルド時に判定する（置いたら再デプロイで反映）。
  */
-const DEFAULT_OG_IMAGE = ['png', 'jpg', 'jpeg']
+const CUSTOM_OG_IMAGE = ['png', 'jpg', 'jpeg']
   .map((extension) => `og-image.${extension}`)
   .find((fileName) => existsSync(path.join(process.cwd(), 'public', fileName)));
+
+const DEFAULT_OG_IMAGE = CUSTOM_OG_IMAGE
+  ? { url: `/${CUSTOM_OG_IMAGE}` }
+  : { url: '/ogp.png', width: 1200, height: 630, type: 'image/png', alt: `${siteConfig.name}｜${siteConfig.catchphrase}` };
 
 type PageMetadataInput = {
   /**
@@ -71,7 +77,11 @@ export function buildPageMetadata({
       siteName: siteConfig.name,
       locale: 'ja_JP',
       // 記事ページは app/blog/[id]/page.tsx でサムネイル画像に差し替える
-      ...(DEFAULT_OG_IMAGE ? { images: [{ url: `/${DEFAULT_OG_IMAGE}` }] } : {}),
+      images: [DEFAULT_OG_IMAGE],
+    },
+    // X（旧 Twitter）で大きい画像付きのカードにする。タイトル・説明・画像は openGraph の値が自動で使われる
+    twitter: {
+      card: 'summary_large_image',
     },
   };
 }

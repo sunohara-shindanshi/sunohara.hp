@@ -46,6 +46,31 @@ export async function generateStaticParams() {
   }
 }
 
+/** SNS 共有用の画像の最大幅（X・Facebook の推奨 1200px） */
+const SHARE_IMAGE_MAX_WIDTH = 1200;
+
+/**
+ * 記事のサムネイルを、SNS 共有用の画像（og:image）にする。
+ * microCMS の原寸の PNG は数 MB になることがあり、X（5MB まで）などで表示されない恐れがあるため、
+ * microCMS の画像変換で幅 1200px 以内の JPEG にして軽くする（比率はそのまま）。
+ */
+function buildShareImage(thumbnail: { url: string; width?: number; height?: number }, alt: string) {
+  const { url, width, height } = thumbnail;
+  const shareWidth = width ? Math.min(width, SHARE_IMAGE_MAX_WIDTH) : SHARE_IMAGE_MAX_WIDTH;
+  const shareHeight = width && height ? Math.round((height * shareWidth) / width) : undefined;
+  const shareUrl = new URL(url);
+  shareUrl.searchParams.set('w', String(shareWidth));
+  shareUrl.searchParams.set('fm', 'jpg');
+  shareUrl.searchParams.set('q', '85');
+  return {
+    url: shareUrl.href,
+    width: shareWidth,
+    ...(shareHeight ? { height: shareHeight } : {}),
+    type: 'image/jpeg',
+    alt,
+  };
+}
+
 export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
   const { id } = await params;
   const post = await fetchBlogPost(id);
@@ -69,9 +94,8 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
       ...metadata.openGraph,
       type: 'article',
       publishedTime: post.publishedAt,
-      ...(post.thumbnail
-        ? { images: [{ url: post.thumbnail.url, width: post.thumbnail.width, height: post.thumbnail.height }] }
-        : {}),
+      // サムネイルが無い記事は、サイト共通の画像（lib/metadata.ts）のまま
+      ...(post.thumbnail ? { images: [buildShareImage(post.thumbnail, post.title)] } : {}),
     },
   };
 }

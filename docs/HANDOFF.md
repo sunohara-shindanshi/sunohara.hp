@@ -263,6 +263,12 @@
   - 基本情報に代表者の `Person` を追加。記事の `author` を Organization → 代表者の Person（`url` は /about）に変更、`dateModified` を追加
   - 記事ページに更新日を表示（公開日と別の日に更新された場合のみ）
   - sitemap：固定ページのビルド日時の lastmod をやめ、正確な日付だけに（記事・トップ・ブログ一覧）。changefreq / priority を削除
-  - `public/og-image.png` を置けば記事以外の全ページの OGP 画像になる仕組み（現在は未設置＝ユーザー待ち）
+  - `public/og-image.png` を置けば記事以外の全ページの OGP 画像になる仕組み
   - 共通定義は `lib/structuredData.ts`。詳細は README「8. SEO」
   - 最新情報メモ：FAQ リッチリザルトは 2026-05 に終了、llms.txt は Google 検索に不要、AI Overviews に特別な対策は不要（いずれも Google 公式）
+- 2026-12-03：「X や他サイトに載せたときにサムネイル画像が出るように」（`feature/seo-2026-11` ブランチに追加）。
+  原因：記事以外のページに og:image が無く（og-image.png 未設置のまま）、X では `twitter:card=summary`（画像なし）になっていた。
+  対応：`app/ogp.png/route.tsx` で共有用画像（青空のグラデーション＋「超・現場主義」・事務所名・代表者名・ドメイン、1200×630）を
+  ビルド時に自動生成し、記事以外の全ページの og:image / twitter:image に。全ページ `twitter:card=summary_large_image`。
+  フォントは Google Fonts から画像に使う文字だけ取得（取得失敗時は文字なしの画像にしてビルドは止めない）。
+  `public/og-image.png` を置けばそちらが優先。記事のサムネイルは microCMS の画像変換で幅 1200px の JPEG に（1.7MB の PNG → 約 210KB）

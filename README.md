@@ -111,7 +111,7 @@ npm run dev
 | 1ページあたりの記事数 | `lib/microcms.ts` の `BLOG_PAGE_SIZE` | 現在 9 件（3列 × 3行）。 |
 | フォームの通知先メール | `.env.local` の `CONTACT_TO_EMAIL`（既定は `lib/siteConfig.ts` の `contactEmail`） | 問い合わせ内容の届け先。既定は `sunohara.shindanshi@gmail.com`。変更はこの 1 行のみ |
 | メール送信の設定 | `.env.local` の `RESEND_API_KEY` / `CONTACT_FROM_EMAIL` | Resend の API キーと送信元アドレス。未設定の間は、フォームは成功表示をせずエラーを表示します（「6. お問い合わせフォーム」参照） |
-| OGP 画像（共有用の標準画像） | `public/og-image.png`（または `.jpg`） | 現在は未設置。**ファイルを置くだけで**記事以外の全ページの共有画像・検索結果の画像候補になります（推奨 1200×630px、再デプロイで反映）。記事ページは microCMS のサムネイル画像を使います。 |
+| OGP 画像（共有用の標準画像） | `app/ogp.png/route.tsx`（自動生成）／ `public/og-image.png`（任意） | X・Facebook・LINE などで共有したときのサムネイル。記事以外の全ページは、事務所名・キャッチフレーズ入りの画像（1200×630px）を**ビルド時に自動生成**して `/ogp.png` で配信します（文字は `lib/siteConfig.ts` から取得）。自前でデザインした画像を使う場合は `public/og-image.png`（または `.jpg`）を置くとそちらが優先されます（再デプロイで反映）。記事ページは microCMS のサムネイル画像を使います。 |
 | 事業ごとの詳細ページの本文 | microCMS の `services` API | 未作成の間は `lib/services.ts` の `detail`（説明文）と `points`（支援メニュー）で仮表示しています。作り方は「7. ブログ（microCMS）」の「事業内容の詳細ページ」を参照。 |
 | 当社の特徴（トップページ） | `lib/strengths.ts` | キャッチフレーズ「圧倒的な守備範囲×実行力」（縦 3 段で表示）と本文はご指定のもの。1 段落 = 配列の 1 要素。強調したい語句は `**` で囲むと太字＋黄色のマーカーになります（例：`**「実行力」**`）。 |
 | 事業内容のイラスト | `public/services/` | 現在は未設定（簡易アイコンで表示）。`public/services/README.md` の手順でファイルを置くと自動的に反映されます（コード変更不要）。 |
@@ -264,7 +264,7 @@ public/               静的アセット（現在は空）
   - 記事のカテゴリから一覧の絞り込み（`/blog?category={slug}`）へのリンク
   - 記事一覧へ戻る／お問い合わせ／事業内容へのリンク
 - 構造化データとして `BlogPosting` も出力しています（`headline` / `datePublished` / `articleSection` など）。
-- OGP は `og:type=article` とし、サムネイルがある場合は `og:image` に設定します。`description` は `excerpt` から生成します。
+- OGP は `og:type=article` とし、サムネイルがある場合は `og:image` に設定します（microCMS の画像変換で幅 1200px 以内の JPEG にして軽くしています。原寸の PNG は数 MB になり、X などで表示されないことがあるため）。サムネイルが無い記事はサイト共通の画像になります。X 用に全ページ `twitter:card=summary_large_image`（大きい画像付きのカード）を出力しています。`description` は `excerpt` から生成します。
 
 ### この記事でわかること
 
