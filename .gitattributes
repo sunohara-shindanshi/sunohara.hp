@@ -1,0 +1,16 @@
+# 改行コードを LF に統一する。
+# この PC の Git は core.autocrlf=true（Windows の既定）のため、LF のファイルを add するたびに
+# 「LF will be replaced by CRLF」という警告が出ていた。リポジトリも作業フォルダも LF にそろえて警告をなくす。
+# （Vercel のビルドや ESLint も LF 前提なので、CRLF に変換させない）
+* text=auto eol=lf
+
+# 画像・フォントなどは改行変換の対象外
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
