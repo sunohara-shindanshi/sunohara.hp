@@ -26,7 +26,7 @@ export default function ContactPage() {
       <section className="py-14 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div className="rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-10">
+            <div className="rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-10">
               <h2 className="font-display text-xl font-bold tracking-jp text-brand-navy">
                 お問い合わせフォーム
               </h2>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <aside className="h-fit rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-8">
+            <aside className="h-fit rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-8">
               {/* 電話番号を掲載している場合のみ電話導線を出す。
                   非掲載のときは、フォーム利用時の案内に差し替える。 */}
               {telHref ? (

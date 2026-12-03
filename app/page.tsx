@@ -138,7 +138,7 @@ export default async function HomePage() {
               {siteConfig.name}
             </p>
             {/* キャッチフレーズは信頼感を出すため、丸ゴシックではなく明朝体（font-mincho）で表示する */}
-            <h1 className="mt-4 font-mincho text-[2.75rem] font-bold leading-tight tracking-jp text-brand-navy sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 font-mincho text-[2.75rem] font-extrabold leading-tight tracking-jp text-brand-navy sm:text-6xl lg:text-7xl">
               {siteConfig.catchphrase}
             </h1>
             <p className="mt-7 max-w-2xl text-sm leading-loose text-brand-ink sm:text-base">

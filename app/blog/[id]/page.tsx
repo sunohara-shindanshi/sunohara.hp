@@ -273,7 +273,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
             {/* 本文 */}
             <article>
               {post.thumbnail ? (
-                <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-brand-bg">
+                <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-sm bg-brand-bg">
                   <Image
                     src={post.thumbnail.url}
                     alt={post.thumbnailAlt}
@@ -286,7 +286,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               ) : null}
 
               {post.excerpt ? (
-                <p className="mb-8 rounded-2xl border-l-2 border-brand-accent bg-brand-surface p-5 text-sm leading-loose text-brand-ink">
+                <p className="mb-8 rounded-sm border-l-2 border-brand-accent bg-brand-surface p-5 text-sm leading-loose text-brand-ink">
                   {post.excerpt}
                 </p>
               ) : null}
@@ -298,7 +298,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               <TableOfContents items={toc} />
 
               {/* 本文が書かれる領域は、青い背景と区別するため白いパネルにする */}
-              <div className="rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-8 lg:p-10">
+              <div className="rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-8 lg:p-10">
                 <RichText sanitizedHtml={bodyHtml} />
               </div>
 
@@ -339,7 +339,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
                 listName="recent"
                 fromArticleId={post.id}
               />
-              <div className="rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel">
+              <div className="rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel">
                 <h2 className="font-display text-lg font-bold tracking-jp text-brand-navy">
                   事業内容
                 </h2>

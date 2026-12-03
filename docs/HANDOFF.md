@@ -69,7 +69,7 @@
 - ブログ：microCMS（API: `blogs` / `categories`）。接続情報は `.env.local`
 - お問い合わせ：Server Action ＋ Resend（通知先 `sunohara.shindanshi@gmail.com`、`CONTACT_TO_EMAIL` で変更可）
 - 計測：Google Tag Manager（`GTM-56BC4P4W`）→ GA4（`G-VY959R184H`）。詳細は `docs/analytics.md`
-- フォント：Noto Sans JP（`next/font/google`、可変フォント、日本語グリフも正しく読み込まれていることを検証済み）
+- フォント：本文 Noto Sans JP ／ 見出し Noto Serif JP（どちらも `next/font/google` の可変フォント）
 - 検証コマンド：`npm run lint` / `npx tsc --noEmit` / `npm run build`
 
 ---
@@ -82,7 +82,7 @@
   「この記事でわかること」（`keyPoints`）、開閉式の目次、コラム枠（本文で class="column"）
 - 本文の見出しはサニタイズで1段下げている（microCMS の 見出し1→`h2`、見出し2→`h3`、見出し3→`h4`）
 - 見出しデザイン：見出し1＝左の縦線、見出し2＝文字幅の下線、見出し3＝先頭ハイフン（`app/globals.css`）
-- 本文の枠（microCMS のカスタム class）：`column`＝コラム（淡い青・角丸・ラベル付き）、
+- 本文の枠（microCMS のカスタム class）：`column`＝コラム（淡い青・ラベル付き。角は 2026-11 にほぼ直角へ）、
   `highlight`＝強調枠（計算式・目立たせたい一文。太い青線の四角＋淡い黄色、太字・中央揃え）、
   `faq-q` / `faq-a`＝よくある質問（Q は青、A は黄色の四角バッジ。組ごとに上罫線。続く faq-a はバッジなし）。すべて `app/globals.css`。
   FAQPage の構造化データは出していない（Google が一般サイトの FAQ リッチリザルトを終了しているため）
@@ -163,13 +163,26 @@
 - 背景の縞模様を 1 つずつずらした：特徴（白）→ ブログ（水色）→ 事業内容（白）→ 進め方（水色）
 - イラスト検出は `lib/publicImages.ts` の `findPublicImage` に共通化（現在は事業内容のみで使用）
 
+### 「もう少し固く」：士業としての信頼感（`feature/design-firmer` ブランチ、2026-11-25）
+- ユーザー要望：「柔らかい雰囲気を、固くしすぎず今より少し固く。士業としての信頼感を構築する」
+- 1 回目は書体を Noto Sans JP のままにして形だけ締めたが、ユーザーから「**ボタンは丸くて良い**」「**書体はもっと固く**」と指示。
+  明朝体／BIZ UDPゴシック（見出しのみ・全体）の 3 案を実画面で比較し、ユーザーが **見出しを明朝体** を選んだ
+- 書体：**見出し・キャッチフレーズ・ロゴ横の事務所名＝Noto Serif JP（明朝体）、本文・メニュー・ボタン＝Noto Sans JP**。
+  `font-display` / `font-mincho` の実体を明朝体に変更（`app/layout.tsx`、`tailwind.config.ts`）
+- ボタン・タグ・カテゴリ・コラムのラベル：**楕円（`rounded-full`）のまま**
+- カード・枠・画像・入力欄・本文のコラム／埋め込み：`rounded-2xl` / `rounded-xl` → `rounded-sm`（2px）
+- 影（`shadow-panel`）を、大きくふんわり → 短く控えめに（`tailwind.config.ts`。以前の値はコメントに残した）
+- 見出しの字間（`tracking-jp`）0.04em → 0.02em。ヒーローの「超・現場主義」・各ページの見出し・セクション見出しを `font-extrabold`（800）
+- 配色は変えていない（明るい青空のまま）
+
 ---
 
 ## 4. ユーザーの好み・判断基準（重要）
 
 - **角丸カードの多用は「AI感」が出る**ので避ける（ユーザーの明言）。新しい要素に背景ボックスを付けるときは注意
 - 配色は **明るい「青空」基調** を維持（暗くしない）。キャッチフレーズ「超・現場主義」は改変禁止
-- フォントは Noto Sans JP で統一
+- 書体は **見出し＝Noto Serif JP（明朝体）、本文＝Noto Sans JP**（2026-11 にユーザーが選択。それ以前は Noto Sans JP で統一）
+- 雰囲気は **士業としての信頼感**（2026-11）。ボタンは楕円のままで良い（ユーザー談）、カード・枠は角 2px が基準。大きな角丸のカードに戻さない
 - **SEO（表示速度）を重視**。画像・フォントは速度優先で扱う
 - 大きな変更は **元に戻せる形**（ブランチ）で行う
 - 事実でない情報（費用、初回無料、締切など）は書かない

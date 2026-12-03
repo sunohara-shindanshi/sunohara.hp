@@ -55,12 +55,12 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // サイト全体を Noto Sans JP に統一する（app/layout.tsx で読み込み）。
-        // 読み込み前・失敗時は端末標準のゴシック体へフォールバックする。
-        // sans（本文）/ display（見出し）/ mincho（キャッチフレーズ）はすべて同じ書体で、
-        // 太さの違い（font-bold 等）だけで見出しを表現する。
-        // ※ 3 つの別名は過去の使い分けの名残。className の一括置換を避けるため残しているが、
-        //   実体はすべて Noto Sans JP。
+        // 書体は app/layout.tsx で読み込む。
+        // - sans（本文・メニュー・ボタン）：Noto Sans JP（ゴシック体）
+        // - display（見出し・ロゴ横の事務所名）/ mincho（キャッチフレーズ）：Noto Serif JP（明朝体）
+        //   士業としての信頼感を出すため、2026-11 にユーザーの選択で見出しを明朝体にした
+        //   （それ以前は 3 つとも Noto Sans JP だった）。
+        // 読み込み前・失敗時は、それぞれ端末標準のゴシック体／明朝体へフォールバックする。
         sans: [
           'var(--font-noto-sans-jp)',
           'Hiragino Kaku Gothic ProN',
@@ -71,31 +71,34 @@ const config: Config = {
           'sans-serif',
         ],
         display: [
-          'var(--font-noto-sans-jp)',
-          'Hiragino Kaku Gothic ProN',
-          'BIZ UDPGothic',
-          'Yu Gothic',
-          'Meiryo',
-          'system-ui',
-          'sans-serif',
+          'var(--font-noto-serif-jp)',
+          'Hiragino Mincho ProN',
+          'BIZ UDPMincho',
+          'Yu Mincho',
+          'YuMincho',
+          'serif',
         ],
         mincho: [
-          'var(--font-noto-sans-jp)',
-          'Hiragino Kaku Gothic ProN',
-          'BIZ UDPGothic',
-          'Yu Gothic',
-          'Meiryo',
-          'system-ui',
-          'sans-serif',
+          'var(--font-noto-serif-jp)',
+          'Hiragino Mincho ProN',
+          'BIZ UDPMincho',
+          'Yu Mincho',
+          'YuMincho',
+          'serif',
         ],
       },
       maxWidth: {
         content: '72rem',
       },
       boxShadow: {
-        // やわらかく浮かせる影（親しみやすさのためコントラストは強くしない）
-        panel: '0 1px 2px rgba(27, 68, 112, 0.04), 0 14px 34px -22px rgba(27, 68, 112, 0.4)',
+        // 控えめな影。士業としての信頼感を出すため、ふんわり大きく浮かせる影（以前の値）はやめ、
+        // 輪郭が締まって見える短い影にしている（2026-11）。
+        // 以前の値：'0 1px 2px rgba(27, 68, 112, 0.04), 0 14px 34px -22px rgba(27, 68, 112, 0.4)'
+        panel: '0 1px 2px rgba(15, 84, 134, 0.06), 0 6px 14px -10px rgba(15, 84, 134, 0.28)',
       },
+      // 角の丸みについて：カード・枠・画像は rounded-sm（2px）にそろえる。
+      // 以前は大きく丸いカード（rounded-2xl）で柔らかい印象だったが、士業としての信頼感を出すため
+      // ほぼ直角にした（2026-11）。ボタン・タグは楕円（rounded-full）のまま（ユーザーの判断）。
       backgroundImage: {
         // ヒーロー用の青空グラデーション（上が白に近い空、下にいくほど青が濃くなる）。
         // 「青空」というコンセプトそのものなので、明るさ・彩度は落とさず、実際の晴天に近い発色にしている。
@@ -104,7 +107,8 @@ const config: Config = {
         sky: 'linear-gradient(170deg, #EAF7FF 0%, #C7E7FB 48%, #9BD6F6 100%)',
       },
       letterSpacing: {
-        jp: '0.04em',
+        // 見出しの字間。以前の 0.04em はゆったり柔らかい印象だったため、少し詰めて引き締めた（2026-11）
+        jp: '0.02em',
       },
       // ブログ本文（リッチエディタの HTML）用のタイポグラフィ。prose-brand で適用する。
       typography: {

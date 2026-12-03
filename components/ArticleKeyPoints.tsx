@@ -9,7 +9,7 @@ export default function ArticleKeyPoints({ items }: { items: readonly string[] }
   return (
     <section
       aria-label="この記事でわかること"
-      className="mb-8 rounded-2xl border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-7"
+      className="mb-8 rounded-sm border border-brand-line bg-brand-surface p-6 shadow-panel sm:p-7"
     >
       <h2 className="font-display text-base font-bold tracking-jp text-brand-navy sm:text-lg">
         この記事でわかること

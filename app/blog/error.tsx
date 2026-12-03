@@ -23,7 +23,7 @@ export default function BlogError({
   return (
     <section className="py-16 sm:py-24">
       <Container>
-        <div className="rounded-2xl border border-brand-line bg-brand-surface p-8 shadow-panel sm:p-10">
+        <div className="rounded-sm border border-brand-line bg-brand-surface p-8 shadow-panel sm:p-10">
           <p className="font-display text-xl font-bold tracking-jp text-brand-navy">
             記事を取得できませんでした
           </p>

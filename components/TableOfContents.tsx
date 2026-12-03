@@ -19,9 +19,9 @@ export default function TableOfContents({ items }: { items: readonly TocItem[] }
   return (
     <details
       open
-      className="group mb-10 rounded-2xl border border-brand-line bg-brand-surface shadow-panel"
+      className="group mb-10 rounded-sm border border-brand-line bg-brand-surface shadow-panel"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-6 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-sm px-6 py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent [&::-webkit-details-marker]:hidden">
         <span className="font-display text-lg font-bold tracking-jp text-brand-navy">目次</span>
         <span className="flex items-center gap-2 text-xs text-brand-accent">
           {/* 開いているときは「閉じる」、閉じているときは「開く」を表示する */}

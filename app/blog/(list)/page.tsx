@@ -75,7 +75,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
           {result.status === 'not-configured' ? (
             // microCMS の接続情報が未設定の状態。README「microCMS の設定」を参照。
-            <div className="rounded-2xl border border-dashed border-brand-accentsoft bg-brand-surface p-8 text-sm leading-loose text-brand-ink sm:p-10">
+            <div className="rounded-sm border border-dashed border-brand-accentsoft bg-brand-surface p-8 text-sm leading-loose text-brand-ink sm:p-10">
               <p className="font-display text-lg font-bold tracking-jp text-brand-navy">
                 ブログの接続設定が未完了です
               </p>
@@ -99,7 +99,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             </div>
           ) : result.posts.length === 0 ? (
             // 記事 0 件（絞り込みの有無でメッセージを変える）
-            <div className="rounded-2xl border border-brand-line bg-brand-surface p-8 text-sm leading-loose text-brand-ink sm:p-10">
+            <div className="rounded-sm border border-brand-line bg-brand-surface p-8 text-sm leading-loose text-brand-ink sm:p-10">
               <p className="font-display text-lg font-bold tracking-jp text-brand-navy">
                 {activeCategory
                   ? `「${activeCategory.name}」の記事はまだありません`

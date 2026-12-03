@@ -12,7 +12,7 @@ export default function RichText({ sanitizedHtml }: { sanitizedHtml: string }) {
     <div
       // prose-headings:scroll-mt-28 は、目次から見出しへ飛んだときに
       // 固定ヘッダーの下に見出しが隠れないようにするための余白。
-      className="prose prose-brand max-w-none prose-headings:scroll-mt-28 prose-headings:font-display prose-headings:tracking-jp prose-a:text-brand-accent prose-img:rounded-2xl"
+      className="prose prose-brand max-w-none prose-headings:scroll-mt-28 prose-headings:font-display prose-headings:tracking-jp prose-a:text-brand-accent prose-img:rounded-sm"
       dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
     />
   );

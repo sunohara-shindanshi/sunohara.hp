@@ -15,7 +15,7 @@ const FORM_NAME = 'contact';
 
 /** 入力欄の共通スタイル（同じ役割のクラスを個別に定義しないよう 1 箇所にまとめる） */
 const fieldClassName =
-  'w-full rounded-xl border border-brand-line bg-brand-surface px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-accent';
+  'w-full rounded-sm border border-brand-line bg-brand-surface px-4 py-3 text-sm text-brand-ink placeholder:text-brand-muted/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-accent';
 
 function RequiredMark() {
   return (
